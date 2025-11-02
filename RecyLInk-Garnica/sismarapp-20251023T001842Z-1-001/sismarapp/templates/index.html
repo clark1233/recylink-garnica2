@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RecyLink</title>
+    <style>
+        /* RecyLink — Modern Vibrant Theme (2025) */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #004b23, #007f5f, #2dc653);
+            --card-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --text-light: #f1fdf3;
+            --text-dark: #081c15;
+            --accent: #80ed99;
+            --radius: 16px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            --transition: all 0.3s ease;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Poppins", sans-serif; }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            background-attachment: fixed;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 130px 20px;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #b5ff7d, #56ffba);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #e6ffe6;
+            margin-bottom: 2rem;
+        }
+
+        .hero .btn {
+            background: var(--accent);
+            color: var(--text-dark);
+            padding: 14px 28px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .hero .btn:hover {
+            transform: translateY(-3px);
+            background: #b8ffb2;
+        }
+
+        /* Section Cards */
+        .section {
+            max-width: 900px;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .section p {
+            font-size: 1.1rem;
+            color: #e6ffe6;
+            line-height: 1.6;
+        }
+
+        /* Animations */
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(25px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <h1>Welcome to <span>RecyLink</span></h1>
+        <p>Connecting communities to a cleaner and greener future.</p>
+        <a href="{{ url_for('signup') }}" class="btn">Get Started</a>
+    </section>
+
+    <section class="section">
+        <h2>Why Choose RecyLink?</h2>
+        <p>
+            RecyLink simplifies waste collection by connecting residents, collectors, and local administrators 
+            in one easy-to-use system. Track requests, pickups, and eco-points — all from your device.
+        </p>
+    </section>
+</body>
+</html>
+{% endblock %}

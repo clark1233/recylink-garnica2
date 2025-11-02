@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}RecyLink{% endblock %}</title>
+    <style>
+      /* --- Root Variables --- */
+      :root {
+        --bg-gradient: linear-gradient(135deg, #004b23, #007f5f, #2dc653);
+        --card-bg: rgba(255, 255, 255, 0.15);
+        --glass-border: rgba(255, 255, 255, 0.25);
+        --text-light: #f1fdf3;
+        --accent: #80ed99;
+        --radius: 16px;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        --transition: all 0.3s ease;
+      }
+
+      body {
+        background: var(--bg-gradient);
+        font-family: "Poppins", sans-serif;
+        color: var(--text-light);
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* --- Navbar --- */
+      nav.navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        background: var(--card-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius);
+        margin: 20px;
+        box-shadow: var(--shadow);
+      }
+      nav .nav-links a {
+        margin-left: 15px;
+        color: var(--text-light);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      nav .btn-nav {
+        padding: 6px 12px;
+        background: var(--accent);
+        color: var(--text-light);
+        border-radius: 8px;
+        text-decoration: none;
+      }
+
+      /* --- Footer --- */
+      footer.footer {
+        text-align: center;
+        padding: 15px;
+        margin-top: 50px;
+        background: var(--card-bg);
+        border-radius: var(--radius);
+      }
+
+      /* --- Flash messages --- */
+      .flash-messages {
+        max-width: 600px;
+        margin: 20px auto 0;
+      }
+      .alert {
+        padding: 12px 15px;
+        margin-bottom: 10px;
+        border-radius: var(--radius);
+      }
+      .alert-success { background: rgba(0,255,0,0.2); color: #0f0; }
+      .alert-error { background: rgba(255,0,0,0.2); color: #f00; }
+      .alert-info { background: rgba(0,0,255,0.2); color: #00f; }
+
+      main.page-content {
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+    </style>
+</head>
+<body>
+{% if not auth_page %}
+<nav class="navbar glass">
+  <div class="nav-left">
+    <h2 class="logo">♻️ RecyLink</h2>
+  </div>
+  <div class="nav-links">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('about') }}">About</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+    {% if 'username' in session %}
+      {% if session['role'] == 'admin' %}
+        <a href="{{ url_for('dashboard_admin') }}">Dashboard</a>
+      {% elif session['role'] == 'collector' %}
+        <a href="{{ url_for('dashboard_collector') }}">Dashboard</a>
+      {% elif session['role'] == 'resident' %}
+        <a href="{{ url_for('dashboard_resident') }}">Dashboard</a>
+      {% endif %}
+      <a href="{{ url_for('logout') }}" class="btn-nav">Logout</a>
+    {% else %}
+      <a href="{{ url_for('signup') }}" class="btn-nav">Sign Up</a>
+      <a href="{{ url_for('login') }}" class="btn-nav-outline">Login</a>
+    {% endif %}
+  </div>
+</nav>
+{% endif %}
+
+<main class="page-content">
+  <div class="flash-messages">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  {% block content %}{% endblock %}
+</main>
+
+{% if not auth_page %}
+<footer class="footer glass">
+  <p>© 2025 RecyLink — Building Cleaner Communities 🌿</p>
+</footer>
+{% endif %}
+</body>
+</html>

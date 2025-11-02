@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collector Dashboard | RecyLink</title>
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #004b23, #007f5f, #2dc653);
+      --card-bg: rgba(255, 255, 255, 0.15);
+      --glass-border: rgba(255, 255, 255, 0.25);
+      --text-light: #f1fdf3;
+      --text-dark: #081c15;
+      --accent: #80ed99;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      font-family: "Poppins", sans-serif;
+      color: var(--text-light);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ===== Navbar ===== */
+    nav.navbar {
+      width: 100%;
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+    }
+
+    nav .logo {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    nav .nav-links {
+      display: flex;
+      align-items: center;
+    }
+
+    nav .nav-links a {
+      margin-left: 15px;
+      text-decoration: none;
+      color: var(--text-light);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    nav .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ===== Dashboard ===== */
+    .dashboard {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .dashboard h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 2rem;
+      color: var(--accent);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 40px;
+    }
+
+    th {
+      background: rgba(0, 0, 0, 0.4);
+      color: var(--accent);
+      padding: 15px;
+      font-weight: 600;
+    }
+
+    td {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ===== Buttons ===== */
+    .btn-small {
+      background: var(--accent);
+      color: var(--text-dark);
+      padding: 6px 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .btn-small:hover {
+      background: #baff9e;
+      transform: translateY(-2px);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      nav.navbar {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav .nav-links {
+        margin-top: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      table {
+        font-size: 0.9rem;
+      }
+
+      th, td {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar">
+    <div class="logo">♻️ RecyLink</div>
+    <div class="nav-links">
+      <a href="{{ url_for('dashboard_collector') }}">Dashboard</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </nav>
+
+  <!-- ===== Dashboard ===== -->
+  <div class="dashboard">
+    <h2>Collector Dashboard</h2>
+
+    <!-- ===== Pickup Requests Section ===== -->
+    {% if requests %}
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Waste Type</th>
+          <th>Location</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for req in requests %}
+        <tr>
+          <td>{{ req.id }}</td>
+          <td>{{ req.waste_type }}</td>
+          <td>{{ req.location }}</td>
+          <td>{{ req.description }}</td>
+          <td>{{ req.status }}</td>
+          <td>
+            {% if req.status != 'Completed' %}
+              <form action="{{ url_for('update_request', request_id=req.id) }}" method="POST" style="display:inline;">
+                <button class="btn-small" type="submit">Mark as Completed</button>
+              </form>
+            {% else %}
+              ✅ Completed
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p style="text-align:center; font-size:1.2rem;">No pickup requests yet.</p>
+    {% endif %}
+
+    <!-- ===== Collection Schedule Section ===== -->
+    <h2>Upcoming Collection Schedules</h2>
+
+    {% if schedules %}
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Location</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in schedules %}
+        <tr>
+          <td>{{ s.id }}</td>
+          <td>{{ s.date }}</td>
+          <td>{{ s.time }}</td>
+          <td>{{ s.location }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p style="text-align:center; font-size:1.2rem;">No collection schedules posted yet.</p>
+    {% endif %}
+  </div>
+
+</body>
+</html>

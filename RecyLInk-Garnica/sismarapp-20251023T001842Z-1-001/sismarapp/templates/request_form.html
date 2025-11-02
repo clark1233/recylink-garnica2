@@ -1,0 +1,137 @@
+
+<style>
+  /* ===== RecyLink Theme Variables ===== */
+  :root {
+    --bg-gradient: linear-gradient(135deg, #004b23, #007f5f, #2dc653);
+    --card-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.25);
+    --text-light: #f1fdf3;
+    --text-dark: #081c15;
+    --accent: #80ed99;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    --transition: all 0.3s ease;
+  }
+
+  body {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Poppins", sans-serif;
+    color: var(--text-light);
+  }
+
+  /* ===== Glassmorphic Form Container ===== */
+  .form-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 35px 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow);
+    animation: popIn 0.4s ease forwards;
+  }
+
+  .form-container h2 {
+    color: var(--accent);
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    text-align: center;
+  }
+
+  .form-container .input-field {
+    margin-bottom: 15px;
+    text-align: left;
+  }
+
+  .form-container label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: var(--text-light);
+  }
+
+  .form-container input,
+  .form-container select,
+  .form-container textarea {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--text-light);
+    font-size: 0.95rem;
+    transition: var(--transition);
+  }
+
+  .form-container input:focus,
+  .form-container select:focus,
+  .form-container textarea:focus {
+    outline: 2px solid var(--accent);
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .form-container textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  .form-container .btn {
+    width: 100%;
+    margin-top: 18px;
+    background: var(--accent);
+    color: var(--text-dark);
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+  }
+
+  .form-container .btn:hover {
+    background: #baff9e;
+    transform: translateY(-2px);
+  }
+
+  @keyframes popIn {
+    from {
+      opacity: 0;
+      transform: translateY(25px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+</style>
+
+<div class="form-container">
+    <h2>Schedule Waste Pickup</h2>
+    <form method="POST">
+        <div class="input-field">
+            <label>Waste Type</label>
+            <select name="waste_type" required>
+                <option>Biodegradable</option>
+                <option>Non-Biodegradable</option>
+                <option>Recyclable</option>
+            </select>
+        </div>
+        <div class="input-field">
+            <label>Location</label>
+            <input type="text" name="location" placeholder="Your address" required>
+        </div>
+        <div class="input-field">
+            <label>Description</label>
+            <textarea name="description" placeholder="E.g. plastic bottles, old papers..." required></textarea>
+        </div>
+        <button type="submit" class="btn">Submit Request</button>
+    </form>
+</div>

@@ -1,0 +1,122 @@
+<style>
+  :root {
+    --bg-gradient: linear-gradient(135deg, #004b23, #007f5f, #2dc653);
+    --card-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.25);
+    --text-light: #f1fdf3;
+    --accent: #80ed99;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    --transition: all 0.3s ease;
+  }
+
+  body {
+    background: var(--bg-gradient);
+    font-family: "Poppins", sans-serif;
+    color: var(--text-light);
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  /* ===== Navigation Bar ===== */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: var(--radius);
+    padding: 10px 25px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Left side — Logo or Brand */
+  .nav-left {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* Right side — All navigation links */
+  .nav-right {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-right a,
+  .nav-right span {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 600;
+    margin-left: 15px;
+    transition: var(--transition);
+  }
+
+  .nav-right a:hover {
+    color: var(--accent);
+  }
+
+  /* ===== Content Card ===== */
+  .form-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 30px;
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    color: var(--text-light);
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  .form-container h2 {
+    text-align: center;
+    color: var(--accent);
+    margin-bottom: 20px;
+    font-size: 2rem;
+  }
+
+  .form-container p {
+    margin-bottom: 15px;
+    font-size: 1rem;
+  }
+
+  .form-container b {
+    color: var(--accent);
+  }
+</style>
+
+<div class="nav">
+  <div class="nav-left">
+    ♻️ RecyLink
+  </div>
+
+  <div class="nav-right">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('about') }}">About</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+
+    {% if session.get('username') %}
+      <span>Hi, {{ session['username'] }}</span>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('signup') }}">Signup</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="form-container">
+  <h2>About RecyLink</h2>
+  <p>
+    RecyLink is a community-driven waste management platform designed to make recycling simple and rewarding.
+    Our mission is to build cleaner communities through efficient waste tracking and active participation.
+  </p>
+  <p>
+    🌱 <b>Residents</b> can request waste pickups.<br>
+    🚛 <b>Collectors</b> manage routes and confirm pickups.<br>
+    🧑‍💼 <b>Admins</b> monitor performance and improve services.
+  </p>
+</div>

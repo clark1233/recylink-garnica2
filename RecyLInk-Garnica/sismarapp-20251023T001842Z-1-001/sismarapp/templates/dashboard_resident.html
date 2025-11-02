@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resident Dashboard | RecyLink</title>
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #004b23, #007f5f, #2dc653);
+      --card-bg: rgba(255, 255, 255, 0.15);
+      --glass-border: rgba(255, 255, 255, 0.25);
+      --text-light: #f1fdf3;
+      --text-dark: #081c15;
+      --accent: #80ed99;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      font-family: "Poppins", sans-serif;
+      color: var(--text-light);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ===== Navbar ===== */
+    nav.navbar {
+      width: 100%;
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+    }
+
+    nav .logo {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    nav .nav-links a {
+      margin-left: 15px;
+      text-decoration: none;
+      color: var(--text-light);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    nav .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ===== Dashboard ===== */
+    .dashboard {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .dashboard h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 2rem;
+      color: var(--accent);
+    }
+
+    .dashboard .btn {
+      display: inline-block;
+      margin-bottom: 25px;
+      background: var(--accent);
+      color: var(--text-dark);
+      padding: 12px 25px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .dashboard .btn:hover {
+      background: #baff9e;
+      transform: translateY(-2px);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 40px;
+    }
+
+    th {
+      background: rgba(0, 0, 0, 0.4);
+      color: var(--accent);
+      padding: 15px;
+      font-weight: 600;
+    }
+
+    td {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar">
+    <div class="logo">♻️ RecyLink</div>
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+      <a href="{{ url_for('dashboard_resident') }}">Dashboard</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </nav>
+
+  <div class="dashboard">
+    <h2>Resident Dashboard</h2>
+
+    {% if schedules %}
+      <a href="{{ url_for('request_pickup') }}" class="btn">Schedule Pickup</a>
+    {% else %}
+      <p style="text-align:center;">🚫 No active collection schedules yet. Please wait until a schedule is posted for your area.</p>
+    {% endif %}
+
+    <!-- ===== Your Pickup Requests ===== -->
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Waste Type</th>
+          <th>Location</th>
+          <th>Description</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if pickups %}
+          {% for pickup in pickups %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ pickup.waste_type }}</td>
+            <td>{{ pickup.location }}</td>
+            <td>{{ pickup.description }}</td>
+            <td>{{ pickup.status }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="5">No pickup requests yet.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <!-- ===== Collection Schedules ===== -->
+    <h2>Upcoming Collection Schedules</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Location</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if schedules %}
+          {% for s in schedules %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ s.date }}</td>
+            <td>{{ s.time }}</td>
+            <td>{{ s.location }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="4">No schedules available at the moment.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

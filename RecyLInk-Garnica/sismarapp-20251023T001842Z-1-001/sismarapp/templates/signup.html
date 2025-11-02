@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RecyLink | Sign Up</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #004b23, #007f5f, #2dc653);
+      --card-bg: rgba(255, 255, 255, 0.15);
+      --glass-border: rgba(255, 255, 255, 0.25);
+      --text-light: #f1fdf3;
+      --text-dark: #081c15;
+      --accent: #80ed99;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    nav.navbar {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      margin-top: 20px;
+      margin-bottom: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+    }
+
+    nav .logo {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    nav .nav-links a {
+      margin-left: 15px;
+      text-decoration: none;
+      color: var(--text-light);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    nav .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ===== Glassmorphic Sign Up Card ===== */
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      padding: 35px 30px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+      text-align: center;
+      animation: popIn 0.4s ease forwards;
+    }
+
+    .auth-card h2 {
+      color: var(--accent);
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+
+    .auth-card input,
+    .auth-card select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff; /* ✅ Makes input text white */
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    /* ✅ Placeholder text in white */
+    .auth-card input::placeholder {
+      color: #ffffff;
+      opacity: 0.8;
+    }
+
+    /* ✅ Dropdown (select) text in white */
+    .auth-card select {
+      color: #ffffff;
+    }
+
+    .auth-card input:focus,
+    .auth-card select:focus {
+      outline: 2px solid var(--accent);
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .auth-card button {
+      width: 100%;
+      margin-top: 20px;
+      background: var(--accent);
+      color: var(--text-dark);
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .auth-card button:hover {
+      background: #baff9e;
+      transform: translateY(-2px);
+    }
+
+    .auth-footer {
+      margin-top: 15px;
+      font-size: 0.95rem;
+    }
+
+    .auth-footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== Flash Alerts ===== */
+    .alert {
+      width: 90%;
+      max-width: 350px;
+      margin: 15px auto;
+      padding: 12px;
+      border-radius: var(--radius);
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .alert-success {
+      background: rgba(0, 255, 120, 0.2);
+      border: 1px solid var(--accent);
+      color: #d1ffd8;
+    }
+
+    .alert-error {
+      background: rgba(255, 0, 60, 0.2);
+      border: 1px solid #ffb3b3;
+      color: #ffdede;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(25px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">♻️ RecyLink</div>
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+
+      {% if 'username' in session %}
+        {% if session['role'] == 'admin' %}
+          <a href="{{ url_for('dashboard_admin') }}">Dashboard</a>
+        {% elif session['role'] == 'collector' %}
+          <a href="{{ url_for('dashboard_collector') }}">Dashboard</a>
+        {% elif session['role'] == 'resident' %}
+          <a href="{{ url_for('dashboard_resident') }}">Dashboard</a>
+        {% endif %}
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('signup') }}">Sign Up</a>
+        <a href="{{ url_for('login') }}">Login</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <div class="auth-card">
+    <h2>Sign Up</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <select name="role" required>
+        <option value="">Select Role</option>
+        <option value="resident">Resident</option>
+        <option value="collector">Collector</option>
+      </select>
+      <button type="submit">Create Account</button>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a href="{{ url_for('login') }}">Login</a>
+    </div>
+  </div>
+</body>
+</html>

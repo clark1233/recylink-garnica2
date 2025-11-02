@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | RecyLink</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #004b23, #007f5f, #2dc653);
+      --card-bg: rgba(255, 255, 255, 0.15);
+      --glass-border: rgba(255, 255, 255, 0.25);
+      --text-light: #f1fdf3;
+      --text-dark: #081c15;
+      --accent: #80ed99;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      font-family: "Poppins", sans-serif;
+      color: var(--text-light);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ===== Navbar ===== */
+    nav.navbar {
+      width: 100%;
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+    }
+
+    nav .logo {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    nav .nav-links a {
+      margin-left: 15px;
+      text-decoration: none;
+      color: var(--text-light);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    nav .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ===== Dashboard ===== */
+    .dashboard {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .dashboard h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 2rem;
+      color: var(--accent);
+    }
+
+    .stats-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .stats-cards .card {
+      flex: 1 1 250px;
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 25px;
+      text-align: center;
+      color: var(--text-light);
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .stats-cards .card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .stats-cards h3 {
+      font-size: 2rem;
+      margin: 10px 0 0 0;
+      color: var(--accent);
+    }
+
+    /* ===== Tables ===== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-top: 20px;
+    }
+
+    th {
+      background: rgba(0, 0, 0, 0.4);
+      color: var(--accent);
+      padding: 15px;
+      font-weight: 600;
+    }
+
+    td {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .no-requests {
+      text-align: center;
+      padding: 15px;
+      color: var(--text-light);
+    }
+
+    /* ===== Forms ===== */
+    .collector-form {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 25px;
+      border-radius: var(--radius);
+      margin-top: 40px;
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow);
+    }
+
+    .collector-form h3 {
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .collector-form input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .collector-form input::placeholder {
+      color: #ffffff;
+      opacity: 0.8;
+    }
+
+    .collector-form button {
+      width: 100%;
+      margin-top: 20px;
+      background: var(--accent);
+      color: var(--text-dark);
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .collector-form button:hover {
+      background: #baff9e;
+      transform: translateY(-2px);
+    }
+
+    .logout-btn {
+      display: inline-block;
+      background: #ff6b6b;
+      border: none;
+      color: #fff;
+      font-weight: bold;
+      padding: 10px 25px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: #ff3b3b;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">♻️ RecyLink</div>
+    <div class="nav-links">
+      <a href="{{ url_for('dashboard_admin') }}">Dashboard</a>
+      <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
+  </nav>
+
+  <div class="dashboard">
+    <h2>Admin Dashboard</h2>
+
+    <!-- ===== Stats Section ===== -->
+    <div class="stats-cards">
+      <div class="card">
+        <h5>Total Requests</h5>
+        <h3>{{ total }}</h3>
+      </div>
+      <div class="card">
+        <h5>Completed</h5>
+        <h3>{{ completed }}</h3>
+      </div>
+      <div class="card">
+        <h5>Pending</h5>
+        <h3>{{ pending }}</h3>
+      </div>
+    </div>
+
+    <!-- ===== Requests Table ===== -->
+    <h3 style="text-align:center;">All Pickup Requests</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Resident</th>
+          <th>Waste Type</th>
+          <th>Location</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if requests %}
+          {% for req in requests %}
+          <tr>
+            <td>{{ req.id }}</td>
+            <td>{{ req.owner_user.username }}</td>
+            <td>{{ req.waste_type }}</td>
+            <td>{{ req.location }}</td>
+            <td>{{ req.status }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="5" class="no-requests">No requests yet.</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <!-- ===== Schedules Table ===== -->
+    <h3 style="text-align:center; margin-top:40px;">Upcoming Collection Schedules</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Location</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if schedules %}
+          {% for s in schedules %}
+          <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.date }}</td>
+            <td>{{ s.time }}</td>
+            <td>{{ s.location }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="4" class="no-requests">No schedules posted yet.</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <!-- ===== Register Collector Form ===== -->
+    <div class="collector-form">
+      <h3>Register New Collector</h3>
+      <form method="POST" action="{{ url_for('register_collector') }}">
+        <input type="text" name="username" placeholder="Collector Username" required>
+        <input type="email" name="email" placeholder="Collector Email" required>
+        <input type="password" name="password" placeholder="Temporary Password" required>
+        <button type="submit">Add Collector</button>
+      </form>
+    </div>
+
+    <!-- ===== Post Schedule Form ===== -->
+    <div class="collector-form">
+      <h3>Post Collection Schedule</h3>
+      <form method="POST" action="{{ url_for('post_schedule') }}">
+        <input type="text" name="date" placeholder="Collection Date (e.g. Nov 5, 2025)" required>
+        <input type="text" name="time" placeholder="Time (e.g. 9:00 AM - 3:00 PM)" required>
+        <input type="text" name="location" placeholder="Location (e.g. Barangay 5, Main Road)" required>
+        <button type="submit">Post Schedule</button>
+      </form>
+    </div>
+
+  </div>
+</body>
+</html>

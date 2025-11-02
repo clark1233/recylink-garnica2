@@ -1,0 +1,169 @@
+<style>
+  :root {
+    --bg-gradient: linear-gradient(135deg, #004b23, #007f5f, #2dc653);
+    --card-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.25);
+    --text-light: #f1fdf3;
+    --text-dark: #081c15;
+    --accent: #80ed99;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    --transition: all 0.3s ease;
+  }
+
+  body {
+    background: var(--bg-gradient);
+    font-family: "Poppins", sans-serif;
+    color: var(--text-light);
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 20px;
+  }
+
+  /* ===== Navigation Bar ===== */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: var(--radius);
+    padding: 10px 25px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+  }
+
+  /* Left side (Logo / Brand) */
+  .nav-left {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* Right side (Links) */
+  .nav-right {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-right a,
+  .nav-right span {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 600;
+    margin-left: 15px;
+    transition: var(--transition);
+  }
+
+  .nav-right a:hover {
+    color: var(--accent);
+  }
+
+  /* ===== Contact Form Card ===== */
+  .form-container {
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    padding: 35px 30px;
+    max-width: 500px;
+    margin: 0 auto;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(15px);
+    transition: var(--transition);
+  }
+
+  .form-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--accent);
+    font-size: 1.8rem;
+  }
+
+  .input-field {
+    margin-bottom: 20px;
+  }
+
+  .form-container input,
+  .form-container textarea,
+  .form-container select {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: var(--radius);
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-light);
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition);
+  }
+
+  .form-container input::placeholder,
+  .form-container textarea::placeholder {
+    color: #ffffff;
+    opacity: 0.8;
+  }
+
+  .form-container input:focus,
+  .form-container textarea:focus,
+  .form-container select:focus {
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .form-container button.btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--accent);
+    border: none;
+    border-radius: var(--radius);
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+  }
+
+  .form-container button.btn:hover {
+    background: #baff9e;
+    transform: translateY(-2px);
+  }
+</style>
+
+<!-- ===== Navbar ===== -->
+<div class="nav">
+  <div class="nav-left">
+    ♻️ RecyLink
+  </div>
+  <div class="nav-right">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('about') }}">About</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+
+    {% if session.get('username') %}
+      <span>Hi, {{ session['username'] }}</span>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('signup') }}">Signup</a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- ===== Contact Form ===== -->
+<div class="form-container">
+  <h2>Contact Us</h2>
+  <form method="POST">
+    <div class="input-field">
+      <input type="text" name="name" placeholder="Full Name" required>
+    </div>
+    <div class="input-field">
+      <input type="email" name="email" placeholder="Email Address" required>
+    </div>
+    <div class="input-field">
+      <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+    </div>
+    <button type="submit" class="btn">Send Message</button>
+  </form>
+</div>
